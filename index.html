@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Um jogo de lógica para descobrir o número secreto usando pistas de direção e proximidade.">
+    <meta name="theme-color" content="#07111f">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <title>Laboratório do Número Secreto</title>
+</head>
+<body>
+    <a class="skip-link" href="#game">Ir para o jogo</a>
+
+    <main class="app-shell">
+        <section class="lab" id="game" aria-labelledby="game-title">
+            <div class="game-panel">
+                <header class="game-intro">
+                    <p class="eyebrow">Hipótese em teste</p>
+                    <h1 id="game-title">Decifre o número escondido</h1>
+                    <p class="game-intro__description">
+                        Teste seus palpites. O laboratório indica a direção e a distância até o resultado.
+                    </p>
+                </header>
+
+                <form class="game-form" id="game-form" novalidate>
+                    <fieldset class="difficulty">
+                        <legend>Selecione a dificuldade</legend>
+
+                        <div class="difficulty__options">
+                            <label class="difficulty__option">
+                                <input type="radio" name="difficulty" value="easy">
+                                <span class="difficulty__copy">
+                                    <span class="difficulty__name">Fácil</span>
+                                    <span class="difficulty__range">1 a 10</span>
+                                </span>
+                            </label>
+
+                            <label class="difficulty__option">
+                                <input type="radio" name="difficulty" value="medium" checked>
+                                <span class="difficulty__copy">
+                                    <span class="difficulty__name">Médio</span>
+                                    <span class="difficulty__range">1 a 50</span>
+                                </span>
+                            </label>
+
+                            <label class="difficulty__option">
+                                <input type="radio" name="difficulty" value="hard">
+                                <span class="difficulty__copy">
+                                    <span class="difficulty__name">Difícil</span>
+                                    <span class="difficulty__range">1 a 100</span>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <dl class="stats" aria-label="Estatísticas da rodada">
+                        <div class="stats__item">
+                            <dt>Tentativas</dt>
+                            <dd id="attempts-count">0</dd>
+                        </div>
+                        <div class="stats__item">
+                            <dt>Melhor resultado</dt>
+                            <dd id="best-score">Nenhum</dd>
+                        </div>
+                        <div class="stats__item stats__item--range">
+                            <dt>Intervalo atual</dt>
+                            <dd id="active-range">1 a 50</dd>
+                        </div>
+                    </dl>
+
+                    <div class="guess-field">
+                        <label class="guess-field__label" for="guess-input">Qual é o seu palpite?</label>
+
+                        <div class="guess-field__controls">
+                            <input
+                                id="guess-input"
+                                name="guess"
+                                type="number"
+                                min="1"
+                                max="50"
+                                step="1"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                placeholder="Digite um número"
+                                aria-describedby="guess-help validation-message"
+                                required
+                            >
+                            <button class="button button--primary" id="submit-guess" type="submit">
+                                Analisar palpite
+                            </button>
+                        </div>
+
+                        <p class="visually-hidden" id="guess-help">Digite um número inteiro dentro do intervalo ativo.</p>
+                        <p class="validation-message" id="validation-message" aria-live="polite"></p>
+                    </div>
+                </form>
+
+                <section class="feedback" id="feedback-panel" data-tone="neutral" aria-labelledby="feedback-label">
+                    <div>
+                        <p class="feedback__label" id="feedback-label">Pista atual</p>
+                        <p class="feedback__message" id="feedback-message" role="status" aria-live="polite" aria-atomic="true">
+                            Equipamento calibrado. Faça o primeiro palpite.
+                        </p>
+                    </div>
+                    <button class="button button--secondary" id="restart-game" type="button">
+                        Reiniciar rodada
+                    </button>
+                </section>
+
+                <section class="history" aria-labelledby="history-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Registro da rodada</p>
+                            <h2 id="history-title">Últimos palpites</h2>
+                        </div>
+                        <span class="history__limit">até 5 registros</span>
+                    </div>
+                    <ol class="history__list" id="guess-history">
+                        <li class="history__empty">Nenhum palpite analisado ainda.</li>
+                    </ol>
+                </section>
+            </div>
+
+            <aside class="visual-panel" aria-label="Painel visual do laboratório">
+                <div class="voice-control" id="voice-control" hidden>
+                    <label class="voice-control__label" for="speech-toggle">
+                        <span class="voice-control__text">Leitura em voz</span>
+                        <input class="voice-control__input" id="speech-toggle" type="checkbox" role="switch">
+                        <span class="voice-control__switch" aria-hidden="true"></span>
+                    </label>
+                </div>
+
+                <figure class="number-visual">
+                    <img src="assets/number-lab.svg" alt="" aria-hidden="true">
+                    <figcaption>Mapeando possibilidades dentro do intervalo de <strong id="visual-range">1 a 50</strong>.</figcaption>
+                </figure>
+
+                <div class="lab-notes" aria-hidden="true">
+                    <span>Maior ↑</span>
+                    <span>Menor ↓</span>
+                    <span>Exato ✓</span>
+                </div>
+
+                <p class="visual-panel__note">
+                    Cada pista reduz o campo de busca. Observe o histórico e ajuste a próxima hipótese.
+                </p>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

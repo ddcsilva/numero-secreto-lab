@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title description">
+    <title id="title">Instrumento abstrato de análise numérica</title>
+    <desc id="description">Círculos concêntricos, órbitas e números representam a busca pelo número secreto.</desc>
+
+    <defs>
+        <radialGradient id="core" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#163c53"/>
+            <stop offset="0.65" stop-color="#0b2031"/>
+            <stop offset="1" stop-color="#07111f"/>
+        </radialGradient>
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7cff6b"/>
+            <stop offset="1" stop-color="#52c8ff"/>
+        </linearGradient>
+        <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="7" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" fill="none" stroke="#52c8ff" stroke-opacity=".09"/>
+        </pattern>
+        <style>
+            .orbit-slow {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: orbit 24s linear infinite;
+            }
+
+            .orbit-reverse {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: orbit 18s linear infinite reverse;
+            }
+
+            .pulse {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: pulse 3.6s ease-in-out infinite;
+            }
+
+            @keyframes orbit {
+                to { transform: rotate(360deg); }
+            }
+
+            @keyframes pulse {
+                0%, 100% { opacity: .55; transform: scale(.96); }
+                50% { opacity: 1; transform: scale(1.04); }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .orbit-slow,
+                .orbit-reverse,
+                .pulse {
+                    animation: none;
+                }
+            }
+        </style>
+    </defs>
+
+    <circle cx="320" cy="320" r="286" fill="url(#core)" stroke="#28425d" stroke-width="2"/>
+    <circle cx="320" cy="320" r="260" fill="url(#grid)" opacity=".8"/>
+
+    <g class="orbit-slow" fill="none">
+        <ellipse cx="320" cy="320" rx="228" ry="118" stroke="#52c8ff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 14"/>
+        <circle cx="548" cy="320" r="8" fill="#52c8ff" filter="url(#soft-glow)"/>
+        <circle cx="92" cy="320" r="4" fill="#7cff6b"/>
+    </g>
+
+    <g class="orbit-reverse" fill="none">
+        <ellipse cx="320" cy="320" rx="126" ry="236" transform="rotate(36 320 320)" stroke="#7cff6b" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 11"/>
+        <circle cx="219" cy="106" r="7" fill="#7cff6b" filter="url(#soft-glow)"/>
+    </g>
+
+    <circle cx="320" cy="320" r="162" fill="#081827" stroke="#3c617f" stroke-width="2"/>
+    <circle cx="320" cy="320" r="130" fill="none" stroke="url(#accent)" stroke-width="5" stroke-dasharray="90 24 18 20" filter="url(#soft-glow)"/>
+    <circle cx="320" cy="320" r="101" fill="#0d1b2a" stroke="#28425d" stroke-width="2"/>
+
+    <g opacity=".8" fill="#9fb1c5" font-family="monospace" font-size="22" font-weight="600">
+        <text x="129" y="194">07</text>
+        <text x="460" y="178">42</text>
+        <text x="116" y="454">18</text>
+        <text x="479" y="469">93</text>
+        <text x="292" y="75">50</text>
+        <text x="303" y="584">31</text>
+    </g>
+
+    <g stroke="#28425d" stroke-width="2">
+        <path d="M320 132v42M320 466v42M132 320h42M466 320h42"/>
+        <path d="M187 187l30 30M423 423l30 30M453 187l-30 30M217 423l-30 30"/>
+    </g>
+
+    <g class="pulse" filter="url(#glow)">
+        <circle cx="320" cy="320" r="57" fill="#7cff6b" fill-opacity=".12" stroke="#7cff6b" stroke-width="2"/>
+        <circle cx="320" cy="320" r="10" fill="#7cff6b"/>
+    </g>
+
+    <g fill="none" stroke-linecap="round">
+        <path d="M276 320h-36" stroke="#52c8ff" stroke-width="4"/>
+        <path d="M400 320h-36" stroke="#7cff6b" stroke-width="4"/>
+        <path d="M320 276v-36" stroke="#52c8ff" stroke-width="4"/>
+        <path d="M320 400v-36" stroke="#7cff6b" stroke-width="4"/>
+    </g>
+
+    <g fill="#f6f7fb" font-family="monospace" font-weight="600" text-anchor="middle">
+        <text x="320" y="330" font-size="32">?</text>
+    </g>
+
+    <g fill="#07111f" stroke="#3c617f">
+        <circle cx="146" cy="270" r="16" fill="#12364d"/>
+        <circle cx="486" cy="377" r="16" fill="#173d2c"/>
+    </g>
+    <path d="m139 270 7-7 7 7M479 377l7 7 7-7" fill="none" stroke="#f6f7fb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</svg>
