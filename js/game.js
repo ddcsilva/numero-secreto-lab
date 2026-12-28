@@ -7,7 +7,9 @@ export const DIFFICULTIES = Object.freeze({
 const DEFAULT_DIFFICULTY = 'medium';
 
 function getDifficulty(difficultyId) {
-    return DIFFICULTIES[difficultyId] ?? DIFFICULTIES[DEFAULT_DIFFICULTY];
+    return Object.hasOwn(DIFFICULTIES, difficultyId)
+        ? DIFFICULTIES[difficultyId]
+        : DIFFICULTIES[DEFAULT_DIFFICULTY];
 }
 
 function generateSecretNumber(difficulty, random) {
@@ -34,11 +36,11 @@ function validateGuess(round, rawValue) {
         return createFeedback('error', 'Digite um número para iniciar a análise.');
     }
 
-    const guess = Number(normalizedValue);
-
-    if (!Number.isInteger(guess)) {
-        return createFeedback('error', 'Use apenas números inteiros, sem casas decimais.');
+    if (!/^[0-9]+$/.test(normalizedValue)) {
+        return createFeedback('error', 'Use apenas dígitos de 0 a 9, sem pontos ou vírgulas.');
     }
+
+    const guess = Number(normalizedValue);
 
     if (guess < round.min || guess > round.max) {
         return createFeedback('error', `Digite um número de ${round.min} a ${round.max}.`);
@@ -68,15 +70,15 @@ function getProximity(distance, rangeSize) {
     return 'far';
 }
 
-function buildHintMessage(direction, proximity) {
+function buildHintMessage(guess, direction, proximity) {
     const proximityMessages = {
         'very-close': 'Muito perto!',
         close: 'Está perto.',
         far: 'Ainda está longe.',
     };
     const directionMessage = direction === 'higher'
-        ? 'O número secreto é maior.'
-        : 'O número secreto é menor.';
+        ? `O número secreto é maior que ${guess}.`
+        : `O número secreto é menor que ${guess}.`;
 
     return `${proximityMessages[proximity]} ${directionMessage}`;
 }
@@ -115,7 +117,7 @@ export function submitGuess(round, rawValue) {
     if (guess === round.secretNumber) {
         const feedback = createFeedback(
             'success',
-            `Número encontrado! Você concluiu o experimento em ${attempts} ${attempts === 1 ? 'tentativa' : 'tentativas'}.`,
+            `Você encontrou o número ${guess} em ${attempts} ${attempts === 1 ? 'tentativa' : 'tentativas'}.`,
             { proximity: 'exact' },
         );
         const entry = {
@@ -140,7 +142,7 @@ export function submitGuess(round, rawValue) {
     const proximity = getProximity(Math.abs(round.secretNumber - guess), rangeSize);
     const feedback = createFeedback(
         'hint',
-        buildHintMessage(direction, proximity),
+        buildHintMessage(guess, direction, proximity),
         { direction, proximity },
     );
     const entry = { value: guess, direction, proximity };

@@ -53,7 +53,7 @@
         --color-surface-raised: #13263a;
         --color-surface-soft: #102134;
         --color-border: #28425d;
-        --color-border-strong: #3c617f;
+        --color-border-strong: #587fa0;
         --color-text: #f6f7fb;
         --color-muted: #9fb1c5;
         --color-accent: #7cff6b;
@@ -61,7 +61,6 @@
         --color-support: #52c8ff;
         --color-support-dark: #12364d;
         --color-danger: #ff6b7a;
-        --color-danger-dark: #461f2a;
         --color-warning: #ffd166;
         --font-sans: "Space Grotesk", "Segoe UI", sans-serif;
         --font-mono: "IBM Plex Mono", "Cascadia Code", monospace;
@@ -76,7 +75,6 @@
 
 @layer base {
     body {
-        overflow-x: hidden;
         color: var(--color-text);
         background:
             radial-gradient(circle at 12% 8%, rgb(82 200 255 / 0.13), transparent 26rem),
@@ -106,8 +104,8 @@
     }
 
     h1 {
-        max-width: 12ch;
-        font-size: clamp(2.3rem, 5vw, 4.75rem);
+        max-width: 15ch;
+        font-size: clamp(2.15rem, 4.5vw, 4rem);
         letter-spacing: -0.055em;
     }
 
@@ -135,7 +133,7 @@
     .app-shell {
         width: min(100% - 2rem, 1180px);
         margin-inline: auto;
-        padding-block: clamp(1.25rem, 4vw, 3rem);
+        padding-block: clamp(1.25rem, 3vw, 2.25rem);
     }
 
     .lab {
@@ -150,7 +148,7 @@
 
     .game-panel {
         min-width: 0;
-        padding: clamp(1.5rem, 4vw, 3.75rem);
+        padding: clamp(1.5rem, 3vw, 2.75rem);
     }
 
     .visual-panel {
@@ -198,8 +196,13 @@
     .voice-control {
         display: flex;
         min-height: 2.75rem;
-        align-items: center;
-        justify-content: flex-end;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .voice-control__status {
+        color: var(--color-warning);
+        font-size: 0.85rem;
     }
 
     .voice-control__label {
@@ -265,7 +268,7 @@
     }
 
     .game-intro {
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
     }
 
     .game-intro .eyebrow {
@@ -273,7 +276,8 @@
     }
 
     .game-intro__description {
-        max-width: 56ch;
+        max-width: 48ch;
+        text-wrap: balance;
         margin-top: 1rem;
         color: var(--color-muted);
         font-size: clamp(1rem, 1.8vw, 1.12rem);
@@ -281,7 +285,7 @@
 
     .game-form {
         display: grid;
-        gap: 1.5rem;
+        gap: 1.15rem;
     }
 
     .difficulty legend,
@@ -389,13 +393,12 @@
         gap: 0.75rem;
     }
 
-    .guess-field input[type="number"] {
+    .guess-field input {
         width: 100%;
         min-height: 3.5rem;
         padding: 0.8rem 1rem;
         border: 1px solid var(--color-border-strong);
         border-radius: var(--radius-sm);
-        outline: none;
         color: var(--color-text);
         background: var(--color-bg-deep);
         font-family: var(--font-mono);
@@ -404,24 +407,26 @@
         transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
-    .guess-field input[type="number"]::placeholder {
-        color: #71859a;
+    .guess-field input::placeholder {
+        color: #91a5bb;
         font-family: var(--font-sans);
         font-weight: 400;
     }
 
-    .guess-field input[type="number"]:focus {
+    .guess-field input:focus {
         border-color: var(--color-support);
-        box-shadow: 0 0 0 3px rgb(82 200 255 / 0.16);
+        outline: 2px solid var(--color-support);
+        outline-offset: 1px;
     }
 
     .guess-field input[aria-invalid="true"] {
+        outline-color: var(--color-danger);
         border-color: var(--color-danger);
         box-shadow: 0 0 0 3px rgb(255 107 122 / 0.12);
     }
 
     .validation-message {
-        min-height: 1.4rem;
+        min-height: 1.25rem;
         margin-top: 0.4rem;
         color: var(--color-danger);
         font-size: 0.82rem;
@@ -500,7 +505,7 @@
         gap: 1rem;
         align-items: flex-end;
         justify-content: space-between;
-        margin-top: 2rem;
+        margin-top: 1.5rem;
         margin-bottom: 0.85rem;
     }
 
@@ -592,6 +597,7 @@
     }
 
     .number-visual strong {
+        font-size: 1.1rem;
         color: var(--color-support);
         font-family: var(--font-mono);
     }
@@ -672,11 +678,11 @@
         }
 
         .stats dt {
-            font-size: 0.63rem;
+            font-size: 0.72rem;
         }
 
         .guess-field__controls {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .button--primary {
@@ -699,18 +705,16 @@
         }
 
         .lab {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .visual-panel {
-            grid-row: 1;
-            min-height: auto;
-            border-bottom: 1px solid var(--color-border);
+            border-top: 1px solid var(--color-border);
             border-left: 0;
         }
 
         .number-visual {
-            grid-template-columns: minmax(9rem, 0.75fr) minmax(10rem, 1fr);
+            grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
             gap: 0.75rem;
             align-items: center;
             margin-block: 0.5rem;
@@ -785,6 +789,13 @@
 
         .history__item {
             grid-template-columns: 2.5rem minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 360px) {
+        .difficulty__option {
+            flex-direction: column;
+            text-align: center;
         }
     }
 

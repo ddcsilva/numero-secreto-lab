@@ -18,17 +18,18 @@
     <a class="skip-link" href="#game">Ir para o jogo</a>
 
     <main class="app-shell">
-        <section class="lab" id="game" aria-labelledby="game-title">
+        <noscript>Ative o JavaScript no navegador para jogar.</noscript>
+        <section class="lab" id="game" tabindex="-1" aria-labelledby="game-title">
             <div class="game-panel">
                 <header class="game-intro">
                     <p class="eyebrow">Hipótese em teste</p>
                     <h1 id="game-title">Decifre o número escondido</h1>
                     <p class="game-intro__description">
-                        Teste seus palpites. O laboratório indica a direção e a distância até o resultado.
+                        Use as pistas de direção e proximidade para acertar com o menor número de tentativas.
                     </p>
                 </header>
 
-                <form class="game-form" id="game-form" novalidate>
+                <form class="game-form" id="game-form" novalidate autocomplete="off">
                     <fieldset class="difficulty">
                         <legend>Selecione a dificuldade</legend>
 
@@ -81,10 +82,8 @@
                             <input
                                 id="guess-input"
                                 name="guess"
-                                type="number"
-                                min="1"
-                                max="50"
-                                step="1"
+                                type="text"
+                                pattern="[0-9]+"
                                 inputmode="numeric"
                                 autocomplete="off"
                                 placeholder="Digite um número"
@@ -105,7 +104,7 @@
                     <div>
                         <p class="feedback__label" id="feedback-label">Pista atual</p>
                         <p class="feedback__message" id="feedback-message" role="status" aria-live="polite" aria-atomic="true">
-                            Equipamento calibrado. Faça o primeiro palpite.
+                            Tudo pronto. Faça seu primeiro palpite.
                         </p>
                     </div>
                     <button class="button button--secondary" id="restart-game" type="button">
@@ -134,11 +133,12 @@
                         <input class="voice-control__input" id="speech-toggle" type="checkbox" role="switch">
                         <span class="voice-control__switch" aria-hidden="true"></span>
                     </label>
+                    <p class="voice-control__status" id="speech-status" role="status"></p>
                 </div>
 
                 <figure class="number-visual">
                     <img src="assets/number-lab.svg" alt="" aria-hidden="true">
-                    <figcaption>Mapeando possibilidades dentro do intervalo de <strong id="visual-range">1 a 50</strong>.</figcaption>
+                    <figcaption>Intervalo da rodada<br><strong id="visual-range">1 a 50</strong></figcaption>
                 </figure>
 
                 <div class="lab-notes" aria-hidden="true">

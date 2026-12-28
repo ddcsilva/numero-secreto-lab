@@ -14,24 +14,25 @@ const INITIAL_FEEDBACK = Object.freeze({
 });
 
 const ui = createUI();
-const speech = createSpeechController();
+const speech = createSpeechController(() => {
+    ui.renderSpeechControl(true, false, 'Leitura indisponível. Verifique as vozes do dispositivo e tente novamente.');
+    saveSpeechEnabled(false);
+});
 let bestScores = loadBestScores();
-let round = createRound('medium');
+let round = createRound();
 
 function render(feedback = INITIAL_FEEDBACK) {
     ui.render(round, bestScores[round.difficultyId], feedback);
 }
 
-function startRound(difficultyId, { announce = false } = {}) {
+function startRound(difficultyId, { focusGuess = true } = {}) {
     round = createRound(difficultyId);
     ui.clearValidation();
     render();
-    ui.clearGuess();
+    ui.clearGuess({ focus: focusGuess });
 
-    if (announce) {
-        const difficulty = DIFFICULTIES[round.difficultyId];
-        speech.speak(`Nova rodada no nível ${difficulty.label}. Escolha um número de ${difficulty.min} a ${difficulty.max}.`);
-    }
+    const difficulty = DIFFICULTIES[round.difficultyId];
+    speech.speak(`Nova rodada no nível ${difficulty.label}. Escolha um número de ${difficulty.min} a ${difficulty.max}.`);
 }
 
 function handleSubmit(event) {
@@ -63,7 +64,7 @@ function handleSubmit(event) {
 }
 
 function handleRestart() {
-    startRound(round.difficultyId, { announce: true });
+    startRound(round.difficultyId);
 }
 
 function handleDifficultyChange(event) {
@@ -71,7 +72,7 @@ function handleDifficultyChange(event) {
         return;
     }
 
-    startRound(event.target.value, { announce: true });
+    startRound(event.target.value, { focusGuess: false });
 }
 
 function handleSpeechChange(event) {

@@ -58,6 +58,7 @@ export function createUI() {
     const elements = {
         form: getRequiredElement('#game-form'),
         input: getRequiredElement('#guess-input'),
+        guessHelp: getRequiredElement('#guess-help'),
         submitButton: getRequiredElement('#submit-guess'),
         restartButton: getRequiredElement('#restart-game'),
         difficultyInputs: [...document.querySelectorAll('input[name="difficulty"]')],
@@ -71,6 +72,7 @@ export function createUI() {
         validationMessage: getRequiredElement('#validation-message'),
         history: getRequiredElement('#guess-history'),
         voiceControl: getRequiredElement('#voice-control'),
+        speechStatus: getRequiredElement('#speech-status'),
         speechToggle: getRequiredElement('#speech-toggle'),
     };
 
@@ -91,8 +93,7 @@ export function createUI() {
         elements.bestScore.textContent = bestScore === null ? 'Nenhum' : String(bestScore);
         elements.activeRange.textContent = rangeText;
         elements.visualRange.textContent = rangeText;
-        elements.input.min = String(round.min);
-        elements.input.max = String(round.max);
+        elements.guessHelp.textContent = `Digite um número inteiro de ${rangeText}.`;
         elements.input.disabled = hasWon;
         elements.submitButton.disabled = hasWon;
         elements.restartButton.textContent = hasWon ? 'Jogar novamente' : 'Reiniciar rodada';
@@ -110,12 +111,7 @@ export function createUI() {
     function bindHandlers(handlers) {
         elements.form.addEventListener('submit', handlers.onSubmit);
         elements.restartButton.addEventListener('click', handlers.onRestart);
-        elements.input.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                elements.form.requestSubmit();
-            }
-        });
+        elements.input.addEventListener('input', clearValidation);
 
         elements.difficultyInputs.forEach((input) => {
             input.addEventListener('change', handlers.onDifficultyChange);
@@ -151,7 +147,8 @@ export function createUI() {
         elements.restartButton.focus();
     }
 
-    function renderSpeechControl(isSupported, isEnabled) {
+    function renderSpeechControl(isSupported, isEnabled, message = '') {
+        elements.speechStatus.textContent = message;
         elements.voiceControl.hidden = !isSupported;
         elements.speechToggle.checked = isSupported && Boolean(isEnabled);
     }
