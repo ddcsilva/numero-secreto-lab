@@ -12,11 +12,11 @@ Você não precisa conhecer frameworks ou ferramentas de build.
 
 ## Como estudar
 
-1. Execute o jogo e use todas as dificuldades.
+1. [Inicie o servidor local](../README.md#getting-started) e jogue uma rodada em cada dificuldade.
 2. Leia um capítulo por vez.
 3. Abra os arquivos citados durante a leitura.
 4. Faça os exercícios da seção **Experimente**.
-5. Teste a aplicação antes e depois de cada alteração.
+5. Execute os [testes automatizados](../README.md#tests) e confira o [roteiro de testes manuais](06-codigo-limpo-e-testes.md#13-testes-manuais-da-interface) antes e depois de cada alteração.
 6. Registre com suas palavras o que mudou e por quê.
 
 > Dica: evite apenas copiar os exemplos. Digite, teste, altere valores e observe o resultado.
@@ -45,13 +45,14 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    HTML[index.html] --> UI[ui.js]
-    CSS[styles.css] --> HTML
-    APP[app.js] --> GAME[game.js]
-    APP --> UI
+    HTML[index.html] -->|carrega| CSS[styles.css]
+    HTML -->|carrega| APP[app.js]
+    APP --> GAME[game.js]
+    APP --> UI[ui.js]
     APP --> STORAGE[storage.js]
     APP --> SPEECH[speech.js]
-    UI --> HTML
+    UI -->|lê e atualiza| DOM[DOM da página]
+    STORAGE -->|consulta as dificuldades| GAME
     STORAGE --> LOCAL[(localStorage)]
     SPEECH --> BROWSER[API de voz do navegador]
 ```
@@ -95,3 +96,5 @@ Essas perguntas treinam a habilidade mais importante desta trilha: alterar uma p
 ## Próximo capítulo
 
 Comece por [HTML semântico e acessibilidade](01-html-semantico-e-acessibilidade.md).
+
+[Voltar ao README do projeto](../README.md)

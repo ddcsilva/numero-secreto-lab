@@ -57,7 +57,11 @@ With Node.js 24, run the suite from the repository root.
 node --test
 ```
 
-The [tests](tests/) use Node's built-in runner. A controlled random source makes the game rules repeatable. Browser substitutes exercise storage and speech failures. [GitHub Actions](.github/workflows/tests.yml) runs the suite on pushes and pull requests.
+The equivalent npm command is `npm test`. Both commands use Node's built-in test runner without installing dependencies. [GitHub Actions](.github/workflows/tests.yml) runs the same suite on pushes and pull requests.
+
+- [Game tests](tests/game.test.js) use a controlled random source to check range boundaries, hints, duplicate guesses and the end of a round.
+- [Storage tests](tests/storage.test.js) simulate blocked writes, malformed records and scores saved by another tab.
+- [Speech tests](tests/speech.test.js) simulate missing browser support, cancellation and synthesis errors. They do not play audio.
 
 For a quick browser check, submit `2,5` and confirm the counter stays at zero. Finish a round, check that further guesses are disabled, then reload and verify the record. The [manual checklist](docs/06-codigo-limpo-e-testes.md#13-testes-manuais-da-interface) covers keyboard navigation, screen sizes and reduced motion.
 
@@ -75,5 +79,7 @@ The [Portuguese study guide](docs/README.md) follows the code through six chapte
 ## Origin and credits
 
 [Danilo Silva](https://github.com/ddcsilva) started this project as an exercise in Alura’s [Lógica de programação: explore funções e listas](https://cursos.alura.com.br/course/logica-programacao-funcoes-listas). The [original repository version](https://github.com/ddcsilva/numero-secreto-lab/tree/65999070a6049a72ac9544f189f38112f4459b69) already expanded the exercise with JavaScript modules, accessibility features, local records, optional speech and the study guide.
+
+The [follow-up changes](https://github.com/ddcsilva/numero-secreto-lab/compare/6599907...6de7de8) tightened guess validation, kept keyboard focus on the difficulty selector when switching levels, improved recovery from storage and speech failures, and added automated tests.
 
 The original repository did not specify a license.
