@@ -151,7 +151,7 @@ Eventos avisam que algo aconteceu. O projeto trabalha principalmente com:
 | `submit` | formulário | envia o palpite pelo botão ou pela tecla Enter |
 | `change` | opções de dificuldade | inicia uma rodada com a nova faixa |
 | `change` | seletor de voz | ativa ou desativa a leitura |
-| `keydown` | campo de palpite | garante o envio com Enter |
+| `input` | campo de palpite | limpa a mensagem de erro durante a correção |
 
 O envio pertence ao formulário, não apenas ao botão:
 
@@ -169,18 +169,7 @@ function handleSubmit(event) {
 }
 ```
 
-O campo também encaminha Enter para o envio do formulário:
-
-```js
-elements.input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault();
-        elements.form.requestSubmit();
-    }
-});
-```
-
-`requestSubmit()` não chama a regra diretamente. Ele dispara o mesmo evento `submit` usado pelo botão, evitando dois caminhos diferentes para a jogada.
+O próprio navegador envia o formulário quando o jogador pressiona Enter no campo. Com isso, o clique e o teclado acionam o mesmo manipulador de `submit`.
 
 ## 7. Eventos sem misturar responsabilidades
 
@@ -223,7 +212,7 @@ Quando um palpite é inválido, a interface:
 - define `aria-invalid="true"`;
 - apresenta a mensagem na região `aria-live`.
 
-Quando a entrada volta a ser válida, `aria-invalid` é removido. Após a vitória, o foco vai para o botão de nova rodada.
+Quando o jogador volta a digitar, `aria-invalid` é removido. Após a vitória, o foco vai para o botão de nova rodada.
 
 O foco não deve ser usado apenas como efeito visual. Ele precisa acompanhar a próxima ação lógica esperada.
 
@@ -283,7 +272,7 @@ try {
 }
 ```
 
-Nesse caso, perder o recorde salvo é menos grave do que impedir o jogo de funcionar. Esse comentário explica uma decisão, não repete o que o código já mostra.
+O jogo lê e grava em operações separadas. Se o navegador permitir apenas leitura, o recorde anterior continua visível e os novos resultados valem durante a sessão. Antes de gravar, o módulo consulta os recordes novamente para levar em conta melhorias salvas por outra aba.
 
 ## 11. Voz como melhoria progressiva
 
@@ -292,8 +281,10 @@ A voz usa a API nativa `speechSynthesis`. Como nem todo navegador oferece esse r
 O módulo verifica o suporte:
 
 ```js
-const isSupported = 'speechSynthesis' in window
-    && 'SpeechSynthesisUtterance' in window;
+const synthesis = window.speechSynthesis;
+const isSupported = typeof synthesis?.speak === 'function'
+    && typeof synthesis.cancel === 'function'
+    && typeof window.SpeechSynthesisUtterance === 'function';
 ```
 
 Se não houver suporte, `ui.js` oculta o seletor. O restante do jogo continua disponível.
@@ -308,14 +299,9 @@ Se não houver suporte, `ui.js` oculta o seletor. O restante do jogo continua di
 | `setEnabled()` | atualiza o estado da voz e cancela uma fala ao desativar |
 | `speak()` | lê uma mensagem apenas quando há suporte e permissão |
 
-Antes de iniciar uma fala, o controlador cancela a anterior:
+Antes de iniciar uma fala, o controlador cancela a anterior, se houver. Ele mantém uma referência à mensagem atual em `current`. Se o navegador enviar um erro atrasado de uma fala cancelada, a referência identifica que o aviso pertence à fala antiga.
 
-```js
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(utterance);
-```
-
-Isso evita que várias mensagens formem uma fila quando o jogador interage rapidamente.
+Se a mensagem atual falhar, `app.js` desliga a leitura e avisa o jogador. As pistas continuam disponíveis em texto e o jogador pode ativar a voz novamente.
 
 ### Por que a voz começa desligada
 

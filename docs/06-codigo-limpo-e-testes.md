@@ -177,6 +177,14 @@ Se o comentário apenas traduz a linha seguinte, prefira melhorar o nome ou a es
 
 ## 9. Testes determinísticos das regras
 
+Na raiz do repositório, use o Node.js 24 para executar a suíte com o comando abaixo. Não é preciso instalar pacotes.
+
+```sh
+node --test
+```
+
+Os arquivos de [regras](../tests/game.test.js), [persistência](../tests/storage.test.js) e [voz](../tests/speech.test.js) usam o executor de testes do Node.js. Os dois últimos simulam APIs do navegador. Para conferir o áudio do dispositivo e a interação por teclado, siga também a seção 13.
+
 Um teste determinístico produz o mesmo resultado sempre que é executado. Como o número secreto normalmente é aleatório, o projeto permite injetar uma função previsível:
 
 ```js
@@ -201,7 +209,7 @@ Os testes abaixo verificam as principais regras:
 | Cenário | Entrada | Resultado esperado |
 | --- | --- | --- |
 | campo vazio | `''` | erro, nenhuma tentativa |
-| decimal | `'2.5'` | erro, nenhuma tentativa |
+| decimal ou notação científica | `'2.5'`, `'2,5'`, `'1e1'` | erro, nenhuma tentativa |
 | abaixo do limite | `'0'` | erro, nenhuma tentativa |
 | acima do limite | `'51'` no médio | erro, nenhuma tentativa |
 | palpite repetido | mesmo inteiro duas vezes | erro na segunda vez |
@@ -247,7 +255,8 @@ O controlador precisa respeitar os seguintes contratos:
 - ativado, `speak()` cancela a fala anterior e envia a nova;
 - ao desativar, uma fala em andamento é cancelada;
 - uma mensagem vazia é ignorada;
-- a interface oculta o controle quando não há suporte.
+- a interface oculta o controle quando não há suporte;
+- uma falha na leitura atual desativa a voz e exibe um aviso.
 
 Não é necessário avaliar a qualidade de cada voz instalada. Esse detalhe pertence ao sistema e ao navegador.
 
@@ -271,6 +280,7 @@ Revise pelo menos estas dimensões:
 
 | Largura e altura | Referência |
 | --- | --- |
+| 320 por 568 | celular compacto |
 | 390 por 844 | celular |
 | 768 por 1024 | tablet |
 | 1280 por 720 | notebook |

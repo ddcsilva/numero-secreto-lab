@@ -52,7 +52,9 @@ Uma função recebe dados, executa uma tarefa e pode retornar um resultado.
 
 ```js
 function getDifficulty(difficultyId) {
-    return DIFFICULTIES[difficultyId] ?? DIFFICULTIES[DEFAULT_DIFFICULTY];
+    return Object.hasOwn(DIFFICULTIES, difficultyId)
+        ? DIFFICULTIES[difficultyId]
+        : DIFFICULTIES[DEFAULT_DIFFICULTY];
 }
 ```
 
@@ -78,7 +80,7 @@ export function createRound(
 }
 ```
 
-No uso normal, o jogo chama `createRound('medium')`. Nos testes, uma função aleatória controlada pode ser informada.
+Na primeira rodada, o jogo chama `createRound()` para usar o nível médio. Nos testes, uma função aleatória controlada pode ser informada.
 
 ```js
 const round = createRound('easy', () => 0);
@@ -239,11 +241,12 @@ Use o ternário para decisões pequenas. Para vários caminhos ou efeitos, prefi
 O operador `??` usa o valor da direita apenas quando o da esquerda é `null` ou `undefined`.
 
 ```js
-return DIFFICULTIES[difficultyId]
-    ?? DIFFICULTIES[DEFAULT_DIFFICULTY];
+const savedScores = { easy: 3, medium: null };
+const best = savedScores.medium ?? 'Nenhum';
+// Resultado: 'Nenhum'
 ```
 
-Uma dificuldade desconhecida utiliza a configuração padrão.
+Nesse exemplo, a ausência de recorde resulta no texto exibido pela interface. Para escolher a dificuldade, `getDifficulty` usa `Object.hasOwn` e aceita apenas os níveis definidos pelo jogo.
 
 ## 12. Imutabilidade com spread
 

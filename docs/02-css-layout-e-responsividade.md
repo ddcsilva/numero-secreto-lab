@@ -198,31 +198,31 @@ O switch possui uma regra específica porque seu input visual está escondido:
 
 ## 9. Responsividade
 
-O projeto possui três breakpoints.
+O projeto possui quatro breakpoints.
 
 | Largura | Principal adaptação |
 | --- | --- |
 | Até 900 px | Botão passa para baixo do input e histórico fica mais compacto |
-| Até 720 px | Card vira uma coluna e painel visual aparece acima do jogo |
+| Até 720 px | Card vira uma coluna e painel visual aparece abaixo do jogo |
 | Até 420 px | Cards de dificuldade e textos ficam mais compactos |
+| Até 360 px | Cada opção de dificuldade posiciona o botão de rádio acima do texto |
 
 Exemplo da mudança principal:
 
 ```css
 @media (max-width: 720px) {
     .lab {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .visual-panel {
-        grid-row: 1;
-        border-bottom: 1px solid var(--color-border);
+        border-top: 1px solid var(--color-border);
         border-left: 0;
     }
 }
 ```
 
-A ordem visual muda, mas a estrutura HTML continua compreensível.
+Em telas estreitas, a ordem visual acompanha a ordem do HTML. Os controles do jogo aparecem antes da ilustração e da opção de voz.
 
 ## 10. Tipografia fluida
 
@@ -230,7 +230,7 @@ A ordem visual muda, mas a estrutura HTML continua compreensível.
 
 ```css
 h1 {
-    font-size: clamp(2.3rem, 5vw, 4.75rem);
+    font-size: clamp(2.15rem, 4.5vw, 4rem);
 }
 ```
 

@@ -1,90 +1,79 @@
 # Laboratório do Número Secreto
 
-Um jogo de lógica feito com HTML, CSS e JavaScript puros. O objetivo é descobrir um número escondido usando pistas de direção e proximidade.
+[![Tests](https://github.com/ddcsilva/numero-secreto-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ddcsilva/numero-secreto-lab/actions/workflows/tests.yml)
+![HTML](https://img.shields.io/badge/HTML-57606A?style=flat)
+![CSS](https://img.shields.io/badge/CSS-57606A?style=flat)
+![JavaScript](https://img.shields.io/badge/JavaScript-57606A?style=flat)
 
-Este projeto começou como uma atividade que desenvolvi durante o curso [Lógica de programação: explore funções e listas](https://cursos.alura.com.br/course/logica-programacao-funcoes-listas), da Alura. A versão atual foi reorganizada e ampliada para aprofundar os estudos de HTML, CSS e JavaScript.
+Guess a hidden number in as few attempts as possible. Each guess tells you whether to go higher or lower and how close you are. The game and its six hands-on lessons are in Brazilian Portuguese.
 
-## Recursos
+[Getting started](#getting-started) · [Mobile screenshot](docs/screenshots/phone.png) · [Trilha de estudos em português](docs/README.md)
 
-- Dificuldades Fácil (1 a 10), Médio (1 a 50) e Difícil (1 a 100)
-- Pistas de direção e proximidade a cada palpite
-- Validação de valores vazios, decimais, repetidos ou fora do intervalo
-- Histórico dos cinco palpites mais recentes
-- Melhor resultado salvo separadamente para cada dificuldade
-- Leitura em voz opcional usando a API nativa do navegador
-- Interface responsiva, acessível por teclado e compatível com movimento reduzido
+![Medium difficulty in a desktop browser. The secret is higher than 25 and very close to, but lower than, 40.](docs/screenshots/desktop.png)
 
-## Como executar
+## Getting started
 
-O projeto usa módulos JavaScript nativos. Por isso, abra os arquivos por meio de um servidor local.
+Use a modern browser and a local HTTP server. With Git and Python 3 installed, run the following commands.
 
-No diretório do projeto, execute:
-
-```bash
-python -m http.server 4173
+```sh
+git clone https://github.com/ddcsilva/numero-secreto-lab.git
+cd numero-secreto-lab
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Depois acesse [http://localhost:4173](http://localhost:4173) no navegador. Uma extensão como o Live Server também pode ser usada.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). If your Python 3 command is `python`, substitute it for `python3`. Live Server also works. The browser loads native JavaScript modules over HTTP, so opening `index.html` directly can fail. There is no build step or package installation.
 
-## Estrutura do projeto
+## How to play
 
-```text
-numero-secreto-js/
-├── assets/
-│   ├── favicon.svg
-│   └── number-lab.svg
-├── css/
-│   └── styles.css
-├── docs/
-│   ├── README.md
-│   ├── 01-html-semantico-e-acessibilidade.md
-│   ├── 02-css-layout-e-responsividade.md
-│   ├── 03-javascript-funcoes-e-modulos.md
-│   ├── 04-logica-e-estado-do-jogo.md
-│   ├── 05-dom-eventos-persistencia-e-voz.md
-│   └── 06-codigo-limpo-e-testes.md
-├── js/
-│   ├── app.js
-│   ├── game.js
-│   ├── speech.js
-│   ├── storage.js
-│   └── ui.js
-├── index.html
-└── README.md
-```
+1. Choose **Fácil** (1–10), **Médio** (1–50) or **Difícil** (1–100). Changing the difficulty starts a new round.
+2. Enter a whole number and press **Enter** or choose **Analisar palpite**. Empty, decimal, repeated and out-of-range guesses cost no attempts.
+3. Follow **maior** (higher) or **menor** (lower). In the screenshot, 40 is very close and too high. On medium difficulty, “Muito perto” means a distance of at most three, so try 37, 38 or 39.
+4. After a win, choose **Jogar novamente**. The game tracks the fewest attempts separately for each difficulty.
 
-| Arquivo | Responsabilidade |
+The history shows the five most recent guesses. The game remembers every guess in the round so that an older guess still counts as a duplicate.
+
+## Features and browser support
+
+- Navigate with Tab, change difficulty with the arrow keys and submit guesses with Enter. The layout adapts to small screens and respects reduced motion preferences.
+- Turn on **Leitura em voz** for spoken feedback. Speech depends on browser support and installed voices. If synthesis fails, the game displays a warning and keeps the text clues available.
+- Best scores and the speech setting use `localStorage` in the current browser. If writes are blocked, new results last only until the page reloads. A reload always starts a fresh round.
+
+## Tech stack and structure
+
+| Files | Responsibility |
 | --- | --- |
-| `index.html` | Conteúdo, semântica e controles da página |
-| `css/styles.css` | Aparência, estados visuais e responsividade |
-| `js/game.js` | Regras e estado de uma rodada |
-| `js/storage.js` | Recordes e preferências salvos no navegador |
-| `js/speech.js` | Leitura opcional das mensagens em voz alta |
-| `js/ui.js` | Leitura e atualização dos elementos da página |
-| `js/app.js` | Coordenação entre regras, interface, voz e persistência |
+| [index.html](index.html), [styles.css](css/styles.css) and [assets](assets/) | Semantic HTML, CSS Grid and Flexbox, responsive controls and SVG graphics. Google Fonts supplies Space Grotesk and IBM Plex Mono, with system fallbacks. |
+| [game.js](js/game.js) | Generates the number, validates guesses and returns the next round state and clue. |
+| [app.js](js/app.js) and [ui.js](js/ui.js) | Connect form events to the game, render history and manage focus and live feedback. |
+| [storage.js](js/storage.js) and [speech.js](js/speech.js) | Handle browser storage and optional speech synthesis through the Web Speech API. |
 
-## Material de estudo
+The guess field uses a numeric keyboard hint while preserving the typed text. Some browsers drop the comma in `2,5` from a number input, turning it into `25`. Checking the original text before conversion prevents that guess from being counted.
 
-A pasta [`docs`](docs/README.md) transforma o projeto em uma trilha prática de estudos. Comece pelo índice e siga os capítulos na ordem sugerida.
+## Tests
 
-1. [HTML semântico e acessibilidade](docs/01-html-semantico-e-acessibilidade.md)
-2. [CSS, layout e responsividade](docs/02-css-layout-e-responsividade.md)
-3. [JavaScript, funções e módulos](docs/03-javascript-funcoes-e-modulos.md)
-4. [Lógica e estado do jogo](docs/04-logica-e-estado-do-jogo.md)
-5. [DOM, eventos, persistência e voz](docs/05-dom-eventos-persistencia-e-voz.md)
-6. [Código limpo e testes](docs/06-codigo-limpo-e-testes.md)
+With Node.js 24, run the suite from the repository root.
 
-Cada capítulo contém objetivos, exemplos do código real, diagramas, erros comuns e exercícios.
+```sh
+node --test
+```
 
-## Roteiro rápido de testes
+The [tests](tests/) use Node's built-in runner. A controlled random source makes the game rules repeatable. Browser substitutes exercise storage and speech failures. [GitHub Actions](.github/workflows/tests.yml) runs the suite on pushes and pull requests.
 
-1. Inicie uma rodada em cada dificuldade e confirme o intervalo exibido.
-2. Envie o formulário pelo botão e pela tecla Enter.
-3. Teste campo vazio, decimal, zero, valor acima do limite e número repetido.
-4. Confirme que palpites inválidos não aumentam as tentativas.
-5. Observe as pistas e o histórico limitado a cinco itens.
-6. Ao vencer, confirme que novos palpites ficam bloqueados.
-7. Inicie outra rodada e verifique a manutenção do melhor resultado.
-8. Recarregue a página e confirme a persistência dos recordes e da preferência de voz.
-9. Navegue pelos controles usando apenas o teclado.
-10. Revise a página em telas de celular, tablet e computador.
+For a quick browser check, submit `2,5` and confirm the counter stays at zero. Finish a round, check that further guesses are disabled, then reload and verify the record. The [manual checklist](docs/06-codigo-limpo-e-testes.md#13-testes-manuais-da-interface) covers keyboard navigation, screen sizes and reduced motion.
+
+## Study guide
+
+The [Portuguese study guide](docs/README.md) follows the code through six chapters with diagrams, examples, common mistakes and exercises.
+
+1. [Semantic HTML and accessibility](docs/01-html-semantico-e-acessibilidade.md)
+2. [CSS, layout and responsiveness](docs/02-css-layout-e-responsividade.md)
+3. [JavaScript functions and modules](docs/03-javascript-funcoes-e-modulos.md)
+4. [Game logic and state](docs/04-logica-e-estado-do-jogo.md)
+5. [DOM events, persistence and speech](docs/05-dom-eventos-persistencia-e-voz.md)
+6. [Clean code and testing](docs/06-codigo-limpo-e-testes.md)
+
+## Origin and credits
+
+[Danilo Silva](https://github.com/ddcsilva) started this project as an exercise in Alura’s [Lógica de programação: explore funções e listas](https://cursos.alura.com.br/course/logica-programacao-funcoes-listas). The [original repository version](https://github.com/ddcsilva/numero-secreto-lab/tree/65999070a6049a72ac9544f189f38112f4459b69) already expanded the exercise with JavaScript modules, accessibility features, local records, optional speech and the study guide.
+
+The original repository did not specify a license.

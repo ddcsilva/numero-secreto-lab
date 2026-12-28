@@ -64,7 +64,7 @@ Ao clicar no texto ou no card inteiro, o radio é ativado. Isso aumenta a área 
 
 ## 3. Label e campo de palpite
 
-O campo numérico possui um label associado por `for` e `id`.
+O campo de palpite possui um label associado por `for` e `id`.
 
 ```html
 <label class="guess-field__label" for="guess-input">
@@ -74,10 +74,10 @@ O campo numérico possui um label associado por `for` e `id`.
 <input
     id="guess-input"
     name="guess"
-    type="number"
-    min="1"
-    max="50"
-    step="1"
+    type="text"
+    pattern="[0-9]+"
+    inputmode="numeric"
+    aria-describedby="guess-help validation-message"
     required
 >
 ```
@@ -87,7 +87,9 @@ Essa associação oferece duas vantagens:
 1. clicar no label leva o foco ao campo;
 2. leitores de tela anunciam o propósito do input.
 
-Os atributos `min`, `max` e `step` descrevem as restrições básicas. O JavaScript ainda valida os dados, pois as regras mudam conforme a dificuldade.
+O atributo `inputmode="numeric"` sugere o teclado numérico no celular. O campo de texto preserva a vírgula em `2,5`, que alguns navegadores descartam em campos do tipo `number`. Assim, o jogo pode rejeitar o decimal antes de convertê-lo em `25`.
+
+O atributo `pattern` descreve o formato esperado. Com `novalidate` no formulário, o jogo controla as mensagens em português. O JavaScript confere o formato e os limites do nível. A descrição associada pelo atributo `aria-describedby` informa o intervalo atual e eventuais erros.
 
 ## 4. Envio com botão e Enter
 
@@ -156,7 +158,7 @@ Elementos interativos nativos já participam da navegação com Tab. O fluxo esp
 4. botão **Reiniciar rodada**;
 5. controle **Leitura em voz**.
 
-Após uma vitória, o jogo move o foco para **Jogar novamente**. Isso evita deixar o foco em um campo que acabou de ser desativado.
+Ao usar as setas para mudar a dificuldade, o foco permanece no grupo. Pressione Tab para ir ao campo de palpite. Após uma vitória, o jogo move o foco para **Jogar novamente**. Isso evita deixar o foco em um campo que acabou de ser desativado.
 
 ## 8. Link para pular conteúdo
 

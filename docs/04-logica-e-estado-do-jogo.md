@@ -126,14 +126,14 @@ Isso trata `''` e textos com apenas espaços.
 ### Número inteiro
 
 ```js
-const guess = Number(normalizedValue);
-
-if (!Number.isInteger(guess)) {
-    // feedback de erro
+if (!/^[0-9]+$/.test(normalizedValue)) {
+    return createFeedback('error', 'Use apenas dígitos de 0 a 9, sem pontos ou vírgulas.');
 }
+
+const guess = Number(normalizedValue);
 ```
 
-`Number.isInteger` rejeita valores decimais e valores que não viram um número válido.
+A expressão regular exige uma sequência de dígitos. Converter o texto primeiro aceitaria entradas como `1e1` ou `5.0`. A conversão posterior permite reconhecer `01` e `1` como o mesmo palpite.
 
 ### Dentro da faixa
 
@@ -162,7 +162,7 @@ A função sempre devolve um objeto com duas partes.
     state: nextRound,
     feedback: {
         kind: 'hint',
-        message: 'Está perto. O número secreto é maior.',
+        message: 'Está perto. O número secreto é maior que 25.',
         direction: 'higher',
         proximity: 'close',
     },
